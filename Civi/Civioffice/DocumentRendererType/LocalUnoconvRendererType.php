@@ -209,7 +209,8 @@ final class LocalUnoconvRendererType implements DocumentRendererTypeInterface {
         return FALSE;
       }
 
-      if (preg_match('/^unoconv (\d+)\.(\d+)/i', $output) !== 1) {
+      // The version might be preceded by other output, e.g. Python warnings.
+      if (preg_match('/^unoconv (\d+)\.(\d+)/im', $output) !== 1) {
         \Civi::log()->debug('CiviOffice: unoconv version number not found');
         return FALSE;
       }
